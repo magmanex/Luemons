@@ -6,7 +6,7 @@ class_name Player
 
 @export var config: PlayerConfig
 
-@onready var sprite: Polygon2D = %Sprite
+@onready var sprite: AnimatedSprite2D = %Sprite
 @onready var state_machine: StateMachine = %StateMachine
 @onready var health: Health = %Health
 @onready var hurtbox: Hurtbox = %Hurtbox
@@ -39,6 +39,14 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
 	GameFeel.register_camera(camera)
+	# ขับ animation จากชื่อ state: Idle→idle, WallSlide→wall_slide ฯลฯ
+	state_machine.state_changed.connect(_on_state_changed)
+	if state_machine.current:
+		_on_state_changed(state_machine.current.name)
+
+
+func _on_state_changed(state_name: String) -> void:
+	sprite.play(state_name.to_snake_case())
 
 
 func _physics_process(delta: float) -> void:

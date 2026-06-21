@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://data/chips/overdrive_dash.tres" id="14_od"]
 [ext_resource type="Resource" path="res://data/chips/reflect_barrier.tres" id="15_rb"]
 [ext_resource type="Resource" path="res://data/chips/triple_shot.tres" id="16_ts"]
+[ext_resource type="SpriteFrames" path="res://actors/player/player_x_frames.tres" id="17_frames"]
 
 [sub_resource type="RectangleShape2D" id="shape_body"]
 size = Vector2(12, 20)
@@ -26,10 +27,11 @@ collision_mask = 1
 script = ExtResource("1_player")
 config = ExtResource("2_cfg")
 
-[node name="Sprite" type="Polygon2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-color = Color(0.3, 0.7, 1, 1)
-polygon = PackedVector2Array(-6, -10, 6, -10, 6, 10, -6, 10)
+texture_filter = 1
+sprite_frames = ExtResource("17_frames")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("shape_body")
