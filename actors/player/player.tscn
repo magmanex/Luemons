@@ -1,0 +1,98 @@
+[gd_scene load_steps=19 format=3 uid="uid://d0player0aeon0"]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://data/characters/player_base.tres" id="2_cfg"]
+[ext_resource type="Script" path="res://components/state_machine/state_machine.gd" id="3_fsm"]
+[ext_resource type="Script" path="res://actors/player/states/idle.gd" id="4_idle"]
+[ext_resource type="Script" path="res://actors/player/states/run.gd" id="5_run"]
+[ext_resource type="Script" path="res://actors/player/states/jump.gd" id="6_jump"]
+[ext_resource type="Script" path="res://actors/player/states/fall.gd" id="7_fall"]
+[ext_resource type="Script" path="res://actors/player/states/dash.gd" id="8_dash"]
+[ext_resource type="Script" path="res://actors/player/states/wall_slide.gd" id="9_wall"]
+[ext_resource type="Script" path="res://actors/player/states/hurt.gd" id="10_hurt"]
+[ext_resource type="Script" path="res://components/health.gd" id="11_health"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="12_hurt_c"]
+[ext_resource type="Script" path="res://components/chip_user.gd" id="13_chip"]
+[ext_resource type="Resource" path="res://data/chips/overdrive_dash.tres" id="14_od"]
+[ext_resource type="Resource" path="res://data/chips/reflect_barrier.tres" id="15_rb"]
+[ext_resource type="Resource" path="res://data/chips/triple_shot.tres" id="16_ts"]
+
+[sub_resource type="RectangleShape2D" id="shape_body"]
+size = Vector2(12, 20)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+config = ExtResource("2_cfg")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.3, 0.7, 1, 1)
+polygon = PackedVector2Array(-6, -10, 6, -10, 6, 10, -6, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -8)
+
+[node name="Muzzle" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(8, -2)
+
+[node name="WallCheckLeft" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+target_position = Vector2(-8, 0)
+collision_mask = 1
+
+[node name="WallCheckRight" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+target_position = Vector2(8, 0)
+collision_mask = 1
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11_health")
+max_hp = 16
+
+[node name="Hurtbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("12_hurt_c")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("shape_body")
+
+[node name="StateMachine" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_fsm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("5_run")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("6_jump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("7_fall")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("8_dash")
+
+[node name="WallSlide" type="Node" parent="StateMachine"]
+script = ExtResource("9_wall")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("10_hurt")
+
+[node name="ChipUser" type="Node" parent="."]
+script = ExtResource("13_chip")
+chips = Array[Resource]([ExtResource("14_od"), ExtResource("15_rb"), ExtResource("16_ts")])

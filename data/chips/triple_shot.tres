@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Chip" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/chips/chip.gd" id="1_chip"]
+
+[resource]
+script = ExtResource("1_chip")
+id = &"triple_shot"
+display_name = "Triple Shot"
+type = 0
+cooldown = 5.0
+color = Color(1.0, 0.8, 0.3, 1.0)

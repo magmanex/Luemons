@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://b5fi7rn5b6p88"]
+
+[ext_resource type="Script" uid="uid://mplq5geiw1jy" path="res://levels/test_level.gd" id="1_lvl"]
+[ext_resource type="PackedScene" uid="uid://d1jf3ldw6wofj" path="res://actors/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://l2qhmxr7fihn" path="res://actors/enemies/training_dummy.tscn" id="3_dummy"]
+[ext_resource type="PackedScene" uid="uid://e0hud0aeon00" path="res://ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" uid="uid://dmtu7a3bf1cvf" path="res://components/kill_zone.gd" id="5_kill"]
+
+[sub_resource type="RectangleShape2D" id="rect_g1"]
+size = Vector2(280, 40)
+
+[sub_resource type="RectangleShape2D" id="rect_g2"]
+size = Vector2(740, 40)
+
+[sub_resource type="RectangleShape2D" id="rect_wall_v"]
+size = Vector2(20, 340)
+
+[sub_resource type="RectangleShape2D" id="rect_plat"]
+size = Vector2(80, 14)
+
+[sub_resource type="RectangleShape2D" id="rect_shaft"]
+size = Vector2(16, 190)
+
+[sub_resource type="RectangleShape2D" id="rect_top"]
+size = Vector2(130, 14)
+
+[sub_resource type="RectangleShape2D" id="rect_kill"]
+size = Vector2(1400, 60)
+
+[node name="TestLevel" type="Node2D" unique_id=100303072]
+script = ExtResource("1_lvl")
+
+[node name="Background" type="ColorRect" parent="." unique_id=974372888]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 1140.0
+offset_bottom = 400.0
+color = Color(0.1, 0.11, 0.16, 1)
+
+[node name="World" type="Node2D" parent="." unique_id=1978513757]
+
+[node name="G1" type="StaticBody2D" parent="World" unique_id=1621102167]
+position = Vector2(140, 320)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/G1" unique_id=149685785]
+shape = SubResource("rect_g1")
+
+[node name="Vis" type="Polygon2D" parent="World/G1" unique_id=467411814]
+color = Color(0.25, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-140, -20, 140, -20, 140, 20, -140, 20)
+
+[node name="G2" type="StaticBody2D" parent="World" unique_id=1610761412]
+position = Vector2(730, 320)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/G2" unique_id=1900198113]
+shape = SubResource("rect_g2")
+
+[node name="Vis" type="Polygon2D" parent="World/G2" unique_id=1050245787]
+color = Color(0.25, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-370, -20, 370, -20, 370, 20, -370, 20)
+
+[node name="LW" type="StaticBody2D" parent="World" unique_id=527429088]
+position = Vector2(-10, 170)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/LW" unique_id=555101411]
+shape = SubResource("rect_wall_v")
+
+[node name="Vis" type="Polygon2D" parent="World/LW" unique_id=961773442]
+color = Color(0.3, 0.3, 0.36, 1)
+polygon = PackedVector2Array(-10, -170, 10, -170, 10, 170, -10, 170)
+
+[node name="RW" type="StaticBody2D" parent="World" unique_id=1993136629]
+position = Vector2(1110, 170)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/RW" unique_id=116702660]
+shape = SubResource("rect_wall_v")
+
+[node name="Vis" type="Polygon2D" parent="World/RW" unique_id=242483715]
+color = Color(0.3, 0.3, 0.36, 1)
+polygon = PackedVector2Array(-10, -170, 10, -170, 10, 170, -10, 170)
+
+[node name="P1" type="StaticBody2D" parent="World" unique_id=2041046155]
+position = Vector2(240, 240)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/P1" unique_id=901081343]
+shape = SubResource("rect_plat")
+
+[node name="Vis" type="Polygon2D" parent="World/P1" unique_id=1809844035]
+color = Color(0.36, 0.42, 0.46, 1)
+polygon = PackedVector2Array(-40, -7, 40, -7, 40, 7, -40, 7)
+
+[node name="P2" type="StaticBody2D" parent="World" unique_id=283243037]
+position = Vector2(440, 200)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/P2" unique_id=854484263]
+shape = SubResource("rect_plat")
+
+[node name="Vis" type="Polygon2D" parent="World/P2" unique_id=722280296]
+color = Color(0.36, 0.42, 0.46, 1)
+polygon = PackedVector2Array(-40, -7, 40, -7, 40, 7, -40, 7)
+
+[node name="WJL" type="StaticBody2D" parent="World" unique_id=1835689223]
+position = Vector2(700, 205)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/WJL" unique_id=1639758718]
+shape = SubResource("rect_shaft")
+
+[node name="Vis" type="Polygon2D" parent="World/WJL" unique_id=1497877082]
+color = Color(0.42, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-8, -95, 8, -95, 8, 95, -8, 95)
+
+[node name="WJR" type="StaticBody2D" parent="World" unique_id=1277371587]
+position = Vector2(770, 205)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/WJR" unique_id=1050662845]
+shape = SubResource("rect_shaft")
+
+[node name="Vis" type="Polygon2D" parent="World/WJR" unique_id=1758625778]
+color = Color(0.42, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-8, -95, 8, -95, 8, 95, -8, 95)
+
+[node name="TOP" type="StaticBody2D" parent="World" unique_id=540690230]
+position = Vector2(735, 100)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/TOP" unique_id=1286824096]
+shape = SubResource("rect_top")
+
+[node name="Vis" type="Polygon2D" parent="World/TOP" unique_id=247711799]
+color = Color(0.36, 0.42, 0.46, 1)
+polygon = PackedVector2Array(-65, -7, 65, -7, 65, 7, -65, 7)
+
+[node name="KillZone" type="Area2D" parent="." unique_id=2030934726]
+position = Vector2(530, 440)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_kill")
+
+[node name="Col" type="CollisionShape2D" parent="KillZone" unique_id=949999810]
+shape = SubResource("rect_kill")
+
+[node name="Player" parent="." unique_id=107614565 instance=ExtResource("2_player")]
+position = Vector2(80, 250)
+
+[node name="Dummy1" parent="." unique_id=1430901286 instance=ExtResource("3_dummy")]
+position = Vector2(200, 290)
+
+[node name="Dummy2" parent="." unique_id=1857039789 instance=ExtResource("3_dummy")]
+position = Vector2(440, 183)
+
+[node name="Dummy3" parent="." unique_id=211607112 instance=ExtResource("3_dummy")]
+position = Vector2(735, 83)
+
+[node name="HUD" parent="." unique_id=1569338746 instance=ExtResource("4_hud")]
+
+[node name="Hints" type="CanvasLayer" parent="." unique_id=1248162895]
+
+[node name="Label" type="Label" parent="Hints" unique_id=1149671257]
+offset_left = 8.0
+offset_top = 244.0
+offset_right = 472.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 7
+text = "A/D move   Space/K jump   Shift/L dash   J shoot (hold=charge)   U/I/O chips   R restart"

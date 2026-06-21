@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Chip" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/chips/chip.gd" id="1_chip"]
+
+[resource]
+script = ExtResource("1_chip")
+id = &"reflect_barrier"
+display_name = "Reflect Barrier"
+type = 0
+cooldown = 10.0
+color = Color(0.6, 0.7, 1.0, 1.0)

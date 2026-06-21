@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://d2u5jstdbf06u"]
+
+[ext_resource type="Script" uid="uid://ddxuqrmj8dheo" path="res://data/characters/player_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+wall_jump_push = 90.0

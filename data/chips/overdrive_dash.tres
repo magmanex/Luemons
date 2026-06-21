@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Chip" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/chips/chip.gd" id="1_chip"]
+
+[resource]
+script = ExtResource("1_chip")
+id = &"overdrive_dash"
+display_name = "Overdrive Dash"
+type = 0
+cooldown = 6.0
+color = Color(0.4, 0.9, 1.0, 1.0)
