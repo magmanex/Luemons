@@ -230,7 +230,8 @@ func die() -> void:
 
 func _on_died() -> void:
 	# P0: รีสตาร์ทด่าน (ยังไม่มี death anim)
-	get_tree().reload_current_scene()
+	# call_deferred: กันลบ CollisionObject ระหว่าง physics callback (เช่น ตกหลุมตาย)
+	get_tree().call_deferred("reload_current_scene")
 
 
 # ---------- chip effects (เรียกจาก ChipUser) ----------
