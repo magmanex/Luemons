@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://c0grunt0enemy00"]
+
+[ext_resource type="Script" path="res://actors/enemies/grunt.gd" id="1_grunt"]
+[ext_resource type="Script" path="res://components/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="4_hit"]
+
+[sub_resource type="RectangleShape2D" id="shape_body"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="shape_melee"]
+size = Vector2(20, 16)
+
+[node name="Grunt" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_grunt")
+
+[node name="Visual" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.9, 0.55, 0.25, 1)
+polygon = PackedVector2Array(-7, -9, 7, -9, 7, 5, 0, 9, -7, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_body")
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_health")
+max_hp = 4
+
+[node name="Hurtbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_hurt")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("shape_body")
+
+[node name="MeleeHitbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 4
+monitoring = false
+script = ExtResource("4_hit")
+damage = 3
+knockback_force = 160.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+shape = SubResource("shape_melee")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(8, -2)
+
+[node name="WallRay" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -2)
+target_position = Vector2(11, 0)
+collision_mask = 1
+
+[node name="GroundRay" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(8, 6)
+target_position = Vector2(0, 14)
+collision_mask = 1

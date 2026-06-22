@@ -73,6 +73,21 @@
 
 ---
 
+## SANDBOX — Procedural Arena (นอกลำดับ roadmap)  ·  doc 11
+
+> ⚠️ proof-of-concept ทำตามคำขอ ไม่แทนที่ด่านมือ-ออกแบบ. เป็นฐานของ Daily Seed (P5-B.3) + ดึงงาน enemy AI (P1-A) มาเริ่มก่อน.
+
+- [x] **SBX.1** `systems/level_gen.gd` (`LevelGen`) **pure** — สุ่มผังจาก seed, การันตี solvable by construction
+- [x] **SBX.2** `data/levels/maze_params.gd` + `arena_default.tres` — reach/ขนาด/อัตราศัตรู เป็น data ล้วน
+- [x] **SBX.3** `levels/arena_gen.gd` — แปลงผัง → แท่น/กำแพง/kill zone/ผู้เล่น/ศัตรู/ประตูทางออก + ลูป R/clear/ตาย
+- [x] **SBX.4** `actors/enemies/grunt.gd` — ศัตรู AI (PATROL/AIM/MELEE): ยิงระยะไกล + ท่าประชิด (เริ่ม P1-A.1)
+- [x] **SBX.5** `actors/projectiles/enemy_shot.gd` — กระสุนศัตรู (layer 16/mask 4) reuse Hitbox
+- [x] **SBX.6** ✅ `tests/test_level_gen.gd` — determinism · solvable 60 seeds · ศัตรูบนแท่น · ฉากสร้างได้
+
+**Acceptance (DoD doc 11):** ✅ logic test ผ่าน · solvable เสมอ · ค่าอยู่ใน `.tres` · ⏳ "สนุก/ท้าทายพอดี" รอคนเล่นจริงยืนยัน
+
+---
+
 ## PHASE 1 — Combat Loop  ·  doc 03, 02, 04(ฝัง)
 
 > เพิ่มศัตรู/บอส + ธาตุ + custom gauge. **บอสต้องฝัง scaling ตั้งแต่ตอนนี้** (เผื่อ co-op)

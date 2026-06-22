@@ -68,6 +68,7 @@ res://
 | 08 | Universes | `docs/08-universes.md` | P2+ |
 | 09 | Endgame & Hub | `docs/09-endgame-and-hub.md` | P5 |
 | 10 | Roadmap | `docs/10-roadmap.md` | — |
+| 11 | Procedural arena (random-seed maze, solvable + enemy AI) | `docs/11-procedural-arena.md` | sandbox |
 | — | ตารางข้อมูลในเกมทั้งหมด | `docs/reference-data.md` | — |
 
 > ทุก doc มีหัวข้อ **Definition of Done** — ใช้เป็น acceptance criteria ของเฟสนั้น.

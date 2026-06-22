@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MazeParams" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/levels/maze_params.gd" id="1_params"]
+
+[resource]
+script = ExtResource("1_params")
+step_count = 10
+max_step_dx = 48.0
+max_step_rise = 34.0
+max_step_drop = 72.0
+enemy_chance = 0.55
+max_enemies = 6
+decoy_count = 4
